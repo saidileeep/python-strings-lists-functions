@@ -1,51 +1,74 @@
 
+# Employee Management System using Dictionaries
+
 employees = []
 
-# Function to add employee
+# Function to add an employee
 def add_employee():
-    name = input("Enter employee name: ").strip()
+    emp_id = input("Enter Employee ID: ")
+
+    for employee in employees:
+        if employee["id"] == emp_id:
+            print("Employee ID already exists!")
+            return
+
+    name = input("Enter Employee Name: ").strip()
 
     if name == "":
         print("Employee name cannot be empty.")
+        return
 
-    elif name.lower() in [emp.lower() for emp in employees]:
-        print("Employee already exists.")
+    department = input("Enter Department: ")
+    salary = float(input("Enter Salary: "))
 
-    else:
-        employees.append(name)
-        print("Employee added successfully.")
+    employee = {
+        "id": emp_id,
+        "name": name,
+        "department": department,
+        "salary": salary
+    }
+
+    employees.append(employee)
+    print("Employee added successfully!")
 
 
 # Function to view all employees
 def view_employees():
-    if len(employees) == 0:
+    if not employees:
         print("No employees found.")
+        return
 
-    else:
-        print("\nEmployee List:")
-        for name in employees:
-            print(name)
+    for employee in employees:
+        print("\nEmployee Details:")
+        print("ID:", employee["id"])
+        print("Name:", employee["name"])
+        print("Department:", employee["department"])
+        print("Salary:", employee["salary"])
 
 
-# Function to search employee
+# Function to search an employee
 def search_employee():
-    name = input("Enter employee name to search: ").strip()
+    emp_id = input("Enter Employee ID to search: ")
 
-    for emp in employees:
-        if emp.lower() == name.lower():
-            print("Employee found:", emp)
+    for employee in employees:
+        if employee["id"] == emp_id:
+            print("Employee found.")
+            print("ID:", employee["id"])
+            print("Name:", employee["name"])
+            print("Department:", employee["department"])
+            print("Salary:", employee["salary"])
             return
 
     print("Employee not found.")
 
 
-# Function to remove employee
+# Function to remove an employee
 def remove_employee():
-    name = input("Enter employee name to remove: ").strip()
+    emp_id = input("Enter Employee ID to remove: ")
 
-    for emp in employees:
-        if emp.lower() == name.lower():
-            employees.remove(emp)
+    for employee in employees:
+        if employee["id"] == emp_id:
+            employees.remove(employee)
             print("Employee removed successfully.")
             return
 
@@ -53,19 +76,18 @@ def remove_employee():
 
 
 # Function to display employee count
-def employee_count():
-    print("Total employees:", len(employees))
+def total_employees():
+    print("Total Employees:", len(employees))
 
 
-# Main program
+# Main menu
 while True:
-
-    print("\n===== EMPLOYEE MANAGEMENT SYSTEM =====")
-    print("1. Add employee")
-    print("2. View all employees")
-    print("3. Search employee")
-    print("4. Remove employee")
-    print("5. Display total employee count")
+    print("\n===== Employee Management System =====")
+    print("1. Add Employee")
+    print("2. View All Employees")
+    print("3. Search Employee")
+    print("4. Remove Employee")
+    print("5. Display Total Employee Count")
     print("6. Exit")
 
     choice = input("Enter your choice: ")
@@ -83,11 +105,11 @@ while True:
         remove_employee()
 
     elif choice == "5":
-        employee_count()
+        total_employees()
 
     elif choice == "6":
-        print("Thank you! Exiting Employee Management System.")
+        print("Exiting Employee Management System. Goodbye!")
         break
 
     else:
-        print("Invalid choice. Please enter a number between 1 and 6.")
+        print("Invalid option. Please try again.")
