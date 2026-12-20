@@ -20,3 +20,16 @@ The following test cases were performed to check the application.
 
 All 9 test scenarios were executed successfully.
 The Employee Management System works as expected.
+
+
+
+## JSON Data Persistence Testing
+
+| Test | Expected Result | Actual Result |
+|---|---|---|
+| Add three employees | All three employees are saved | Passed |
+| Close and restart application | All three records are loaded | Passed |
+| Remove employee ID 102 | Kiran is removed and changes are saved | Passed |
+| Restart application again | Only Ravi and Suresh are displayed | Passed |
+
+**Result:** All JSON data persistence tests passed successfully.

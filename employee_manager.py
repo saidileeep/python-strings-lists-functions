@@ -1,7 +1,33 @@
 
-# Employee Management System using Dictionaries
+import json
+import os
 
+# JSON file name
+FILE_NAME = "employees.json"
+
+# Employee records
 employees = []
+
+
+# Function to save employee records
+def save_employees():
+    with open(FILE_NAME, "w") as file:
+        json.dump(employees, file, indent=4)
+    print("Employee records saved successfully!")
+
+
+# Function to load employee records
+def load_employees():
+    global employees
+
+    if os.path.exists(FILE_NAME):
+        with open(FILE_NAME, "r") as file:
+            employees = json.load(file)
+        print("Employee records loaded successfully!")
+    else:
+        employees = []
+        print("No saved records found. Starting with an empty list.")
+
 
 # Function to add an employee
 def add_employee():
@@ -29,6 +55,7 @@ def add_employee():
     }
 
     employees.append(employee)
+    save_employees()
     print("Employee added successfully!")
 
 
@@ -69,6 +96,7 @@ def remove_employee():
     for employee in employees:
         if employee["id"] == emp_id:
             employees.remove(employee)
+            save_employees()
             print("Employee removed successfully.")
             return
 
@@ -80,7 +108,9 @@ def total_employees():
     print("Total Employees:", len(employees))
 
 
-# Main menu
+# Main program
+load_employees()
+
 while True:
     print("\n===== Employee Management System =====")
     print("1. Add Employee")
