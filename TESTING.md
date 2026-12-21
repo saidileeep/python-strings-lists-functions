@@ -33,3 +33,28 @@ The Employee Management System works as expected.
 | Restart application again | Only Ravi and Suresh are displayed | Passed |
 
 **Result:** All JSON data persistence tests passed successfully.
+
+
+
+## Unit Tests
+
+Command executed:
+
+`python -m unittest -v`
+
+Actual output:
+
+```text
+test_id_exists_false (test_employee_manager.TestEmployeeValidation) ... ok
+test_id_exists_true (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_required_empty (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_required_valid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_invalid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_negative (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_valid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_zero (test_employee_manager.TestEmployeeValidation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+OK
+```

@@ -1,4 +1,3 @@
-
 import json
 import os
 
@@ -12,8 +11,9 @@ json_file_corrupted = False
 
 # Function to save employee records
 
+
 def save_employees():
-    global json_file_corrupted
+    global json_file_corrupted, employees
 
     if json_file_corrupted:
         print("Cannot save records because employees.json is corrupted.")
@@ -25,7 +25,9 @@ def save_employees():
     print("Employee records saved successfully!")
 
 
+
 # Function to load employee records
+
 
 def load_employees():
     global employees, json_file_corrupted
@@ -35,16 +37,52 @@ def load_employees():
             employees = json.load(file)
 
         print("Employee records loaded successfully!")
+        return employees
 
     except FileNotFoundError:
         employees = []
         print("No saved records found. Starting with an empty list.")
+        return employees
 
     except json.JSONDecodeError:
         employees = []
         json_file_corrupted = True
         print("Error: employees.json contains invalid JSON data.")
         print("The corrupted file will not be overwritten.")
+        return employees
+
+
+
+
+def validate_required(value):
+    value = value.strip()
+
+    if not value:
+        raise ValueError("This field cannot be empty")
+
+    return value
+
+
+def validate_salary(text):
+    try:
+        salary = float(text)
+    except ValueError:
+        raise ValueError("Salary must be a number")
+
+    if salary < 0:
+        raise ValueError("Salary cannot be negative")
+
+    return salary
+
+
+def id_exists(employees, emp_id):
+    for employee in employees:
+        if str(employee["id"]) == str(emp_id):
+            return True
+
+    return False
+
+
 
 
 # Function to add an employee
@@ -52,45 +90,38 @@ def load_employees():
 def add_employee():
 
     while True:
-        emp_id = input("Enter Employee ID: ").strip()
+        try:
+            emp_id = validate_required(input("Enter Employee ID: "))
 
-        if emp_id == "":
-            print("Employee ID cannot be empty.")
-        else:
+            if id_exists(employees, emp_id):
+                print("Employee ID already exists!")
+                return
+
             break
 
-    for employee in employees:
-        if employee["id"] == emp_id:
-            print("Employee ID already exists!")
-            return
-
-    while True:
-        name = input("Enter Employee Name: ").strip()
-
-        if name == "":
-            print("Employee name cannot be empty.")
-        else:
-            break
-
-    while True:
-        department = input("Enter Department: ").strip()
-
-        if department == "":
-            print("Department cannot be empty.")
-        else:
-            break
+        except ValueError as e:
+            print(e)
 
     while True:
         try:
-            salary = float(input("Enter Salary: "))
+            name = validate_required(input("Enter Employee Name: "))
+            break
+        except ValueError as e:
+            print(e)
 
-            if salary < 0:
-                print("Salary cannot be negative.")
-            else:
-                break
+    while True:
+        try:
+            department = validate_required(input("Enter Department: "))
+            break
+        except ValueError as e:
+            print(e)
 
-        except ValueError:
-            print("Invalid salary! Please enter a valid number.")
+    while True:
+        try:
+            salary = validate_salary(input("Enter Salary: "))
+            break
+        except ValueError as e:
+            print(e)
 
     employee = {
         "id": emp_id,
@@ -103,7 +134,6 @@ def add_employee():
     save_employees()
 
     print("Employee added successfully!")
-
 
 
 # Function to view all employees
@@ -155,38 +185,42 @@ def total_employees():
     print("Total Employees:", len(employees))
 
 
+
 # Main program
-load_employees()
 
-while True:
-    print("\n===== Employee Management System =====")
-    print("1. Add Employee")
-    print("2. View All Employees")
-    print("3. Search Employee")
-    print("4. Remove Employee")
-    print("5. Display Total Employee Count")
-    print("6. Exit")
+if __name__ == "__main__":
 
-    choice = input("Enter your choice: ")
+    employees = load_employees()
 
-    if choice == "1":
-        add_employee()
+    while True:
+        print("\n===== Employee Management System =====")
+        print("1. Add Employee")
+        print("2. View All Employees")
+        print("3. Search Employee")
+        print("4. Remove Employee")
+        print("5. Display Total Employee Count")
+        print("6. Exit")
 
-    elif choice == "2":
-        view_employees()
+        choice = input("Enter your choice: ")
 
-    elif choice == "3":
-        search_employee()
+        if choice == "1":
+            add_employee()
 
-    elif choice == "4":
-        remove_employee()
+        elif choice == "2":
+            view_employees()
 
-    elif choice == "5":
-        total_employees()
+        elif choice == "3":
+            search_employee()
 
-    elif choice == "6":
-        print("Exiting Employee Management System. Goodbye!")
-        break
+        elif choice == "4":
+            remove_employee()
 
-    else:
-        print("Invalid option. Please try again.")
+        elif choice == "5":
+            total_employees()
+
+        elif choice == "6":
+            print("Exiting Employee Management System. Goodbye!")
+            break
+
+        else:
+            print("Invalid option. Please try again.")
