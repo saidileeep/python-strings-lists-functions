@@ -8,44 +8,89 @@ FILE_NAME = "employees.json"
 # Employee records
 employees = []
 
+json_file_corrupted = False 
 
 # Function to save employee records
+
 def save_employees():
+    global json_file_corrupted
+
+    if json_file_corrupted:
+        print("Cannot save records because employees.json is corrupted.")
+        return
+
     with open(FILE_NAME, "w") as file:
         json.dump(employees, file, indent=4)
+
     print("Employee records saved successfully!")
 
 
 # Function to load employee records
-def load_employees():
-    global employees
 
-    if os.path.exists(FILE_NAME):
+def load_employees():
+    global employees, json_file_corrupted
+
+    try:
         with open(FILE_NAME, "r") as file:
             employees = json.load(file)
+
         print("Employee records loaded successfully!")
-    else:
+
+    except FileNotFoundError:
         employees = []
         print("No saved records found. Starting with an empty list.")
 
+    except json.JSONDecodeError:
+        employees = []
+        json_file_corrupted = True
+        print("Error: employees.json contains invalid JSON data.")
+        print("The corrupted file will not be overwritten.")
+
 
 # Function to add an employee
+
 def add_employee():
-    emp_id = input("Enter Employee ID: ")
+
+    while True:
+        emp_id = input("Enter Employee ID: ").strip()
+
+        if emp_id == "":
+            print("Employee ID cannot be empty.")
+        else:
+            break
 
     for employee in employees:
         if employee["id"] == emp_id:
             print("Employee ID already exists!")
             return
 
-    name = input("Enter Employee Name: ").strip()
+    while True:
+        name = input("Enter Employee Name: ").strip()
 
-    if name == "":
-        print("Employee name cannot be empty.")
-        return
+        if name == "":
+            print("Employee name cannot be empty.")
+        else:
+            break
 
-    department = input("Enter Department: ")
-    salary = float(input("Enter Salary: "))
+    while True:
+        department = input("Enter Department: ").strip()
+
+        if department == "":
+            print("Department cannot be empty.")
+        else:
+            break
+
+    while True:
+        try:
+            salary = float(input("Enter Salary: "))
+
+            if salary < 0:
+                print("Salary cannot be negative.")
+            else:
+                break
+
+        except ValueError:
+            print("Invalid salary! Please enter a valid number.")
 
     employee = {
         "id": emp_id,
@@ -56,7 +101,9 @@ def add_employee():
 
     employees.append(employee)
     save_employees()
+
     print("Employee added successfully!")
+
 
 
 # Function to view all employees
