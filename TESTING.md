@@ -58,3 +58,16 @@ test_validate_salary_zero (test_employee_manager.TestEmployeeValidation) ... ok
 Ran 8 tests in 0.001s
 OK
 ```
+
+## Day 5 – Manual Testing Results
+
+| Test No. | Test Scenario | Expected Result | Actual Result |
+|---|---|---|---|
+| 1 | Add employee | Employee should be added successfully. | Passed |
+| 2 | View all employees | All employee records should be displayed. | Passed – 3 employees displayed |
+| 3 | Search existing employee | Employee details should be displayed. | Passed – Employee found |
+| 4 | Search non-existing employee | Display "Employee not found." | Passed |
+| 5 | Remove employee | Employee should be removed successfully. | Passed |
+| 6 | Display employee count | Display the correct employee count. | Passed – 2 employees |
+| 7 | Enter invalid menu option | Display "Invalid option." | Passed |
+| 8 | Exit application | Display goodbye message and exit. | Passed – Goodbye message displayed |
