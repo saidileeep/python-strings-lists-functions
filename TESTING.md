@@ -6,6 +6,7 @@ The following test cases were performed to check the application.
 
 | Test No. | Test Scenario | Expected Result | Actual Result |
 |---|---|---|---|
+|---|---|---|---|
 | 1 | Add multiple employees | Employees should be added successfully. | Passed |
 | 2 | Add duplicate employee | Display a duplicate employee error message. | Passed |
 | 3 | Add empty employee name | Display a required-field validation message. | Passed |
