@@ -1,59 +1,60 @@
-
 # Employee Management System
 
-## Description
-A terminal-based Python application to manage employee names.
+## Project Description
+
+This project is a Python-based Employee Management System. It allows users to manage employee records using a menu-driven application.
+
+Each employee record contains:
+- Employee ID
+- Employee Name
+- Department
+- Salary
 
 ## Features
-- Add employee names.
-- View all employees.
-- Search employees.
-- Remove employees.
-- Display total employee count.
-- Prevent empty and duplicate names.
-- Case-insensitive employee searching.
-- Handle invalid menu choices.
 
-## Technologies Used
-- Python
-- Lists
-- Functions
-- Loops
-- Conditional Statements
+- Add employee details.
+- View all employee records.
+- Search employee records.
+- Remove employee records.
+- Validate user inputs.
+- Prevent empty fields and duplicate employee IDs.
+- Validate salary values.
+- Save employee records automatically in a JSON file.
+- Load employee records when the application starts.
+- Handle file errors and invalid JSON data.
 
-## How to Run
+## Input Validation
 
-1. Open the project folder in VS Code.
-2. Open the terminal.
-3. Run the following command:
+The application uses separate validation functions to:
+- Check required fields.
+- Validate salary values.
+- Check whether an employee ID already exists.
 
-   python employee_manager.py
+## How to Run the Application
 
-4. Select an option from the menu.
-
-## Files
-- employee_manager.py – Main application.
-- README.md – Project description and instructions.
-- TESTING.md – Testing scenarios and results.
-
-
-
-## Employee Data Persistence Using JSON
-
-The Employee Management System uses a JSON file to store employee records permanently.
-
-### Features
-- Automatically saves employee records when adding or removing employees.
-- Loads saved employee records when the application starts.
-- Stores employee details in `employees.json`.
-- Starts with an empty employee list if the JSON file does not exist.
-
-### How to Run
+1. Make sure Python is installed.
+2. Open the project folder in VS Code.
+3. Open the terminal.
+4. Run:
 
 ```bash
 python employee_manager.py
 ```
 
-### Data File
+## How to Run Unit Tests
 
-`employees.json` stores employee ID, name, department, and salary.
+Run the following command in the terminal:
+
+```bash
+python -m unittest -v
+```
+
+The unit tests check the employee validation functions and application logic.
+
+## Technologies Used
+
+- Python
+- JSON
+- Unittest
+- Visual Studio Code
+- GitHub
