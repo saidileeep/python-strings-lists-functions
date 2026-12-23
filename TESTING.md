@@ -130,3 +130,36 @@ Error: Employee ID already exists.
 ### Conclusion
 
 All SQLite practice test cases passed successfully.
+
+## SQLite Employee Manager
+
+### Unit Testing
+
+Command: `python -m unittest -v`
+
+Actual output:
+
+```text
+Ran 8 tests in 0.003s
+
+OK
+```
+
+All 8 existing unit tests passed successfully.
+
+### Manual Testing
+
+| Test | Expected Result | Actual Result |
+|---|---|---|
+| Add two employees | Both saved | Passed |
+| Add duplicate ID | Employee ID already exists! | Passed |
+| Salary abc | Error and ask again | Passed |
+| View all employees | Both employees displayed | Passed |
+| Search existing and missing ID | Found / Employee not found. | Passed |
+| Remove one employee and check count | Count is 1 | Passed |
+| Exit, restart and view | Remaining employee displayed | Passed |
+
+### Conclusion
+
+All seven manual tests and eight unit tests passed successfully.
+Employee records are stored and retained using SQLite.
