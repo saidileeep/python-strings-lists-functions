@@ -106,8 +106,9 @@ The Employee Management System works as expected.
 The SQLite practice program was tested successfully.
 
 ### Terminal Output
-
 ```text
+ employee record inserted successfully!
+
 Employee Records:
 ('101', 'nani', 'it', 20000.0)
 ('102', 'ravi', 'hr', 30000.0)
