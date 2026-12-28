@@ -202,3 +202,51 @@ Result: All 8 unit tests passed successfully.
 All Update Employee test scenarios were completed successfully.
 Invalid inputs were rejected, and updated employee details
 were retained after restarting the application.
+
+## Day 9 - Employee Class Testing
+
+**Date:** 28 December 2026
+
+### Unit Testing
+
+Command: `python -m unittest -v`
+
+Actual output:
+
+```text
+test_attributes (test_employee.TestEmployee) ... ok
+test_independent_objects (test_employee.TestEmployee) ... ok
+test_to_tuple (test_employee.TestEmployee) ... ok
+test_id_exists_false (test_employee_manager.TestEmployeeValidation) ... ok
+test_id_exists_true (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_required_empty (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_required_valid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_invalid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_negative (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_valid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_zero (test_employee_manager.TestEmployeeValidation) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK
+```
+
+### Result
+
+All 11 unit tests passed successfully, including the three new Employee class tests.
+
+### Day 9 - Manual Testing
+
+| Test | Expected Result | Actual Result |
+|---|---|---|
+| Add employee | Employee saved using to_tuple() | Passed |
+| View employees | Employee details displayed using display() | Passed |
+| Search employee | Correct employee details displayed | Passed |
+| Update employee | Department and salary updated successfully | Passed |
+
+### Conclusion
+
+All 11 unit tests and 4 manual tests passed successfully.
+The Employee class was integrated into the SQLite application
+without changing the existing functionality.

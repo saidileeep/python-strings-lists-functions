@@ -5,9 +5,9 @@
 5. Why are ? placeholders safer than putting values directly into SQL?
 6. What is the difference between a commit, a Pull Request and a merge on GitHub?
 
-ANSWERSS:
+ANSWERS:
 
-1ans: list stores multipule values and uses index to access them list uses [] brackets to store data.
+1ans: list stores multiple values and uses index to access them list uses [] brackets to store data.
       dictionary stores data in key value pairs and it uses {} brackets.
       we use a list to store multiple employees details and a dictionary stores individual employee details.
 
@@ -15,13 +15,13 @@ ANSWERSS:
 2ans: try: try block contains a code that might produce an error
       eg;  try:
               number=int(input("enter a number:"))
-               if we enter a hello instead of number it occurs an error
+      if we enter a hello instead of number it occurs an error
 
        except: except block runs when an error occurs inside the try block
        else : else block executes only when try block executes successfully
-       finally: final block executes wheather an error occurs or not
+       finally: final block executes whether an error occurs or not
 
-       i used this try and except to habdle invalid salary inputs without crashing the program
+       i used this try and except to handle invalid salary inputs without crashing the program
 
 
 3ans: json stores data in a file and Sqlite stores data in a database tables in rows and columns
@@ -30,8 +30,15 @@ ANSWERSS:
 
 4ans: it runs the main program only when the python file is executed directly and it helps unit tests import and functions without starting the employee menu
 
+5ans: Placeholders separate user inputs from SQL commands and treat
+      the inputs only as data. This helps prevent SQL injection.
 
-5ans: placeholders passes user inputs individual from sql commands and it handles the input easily
+      Unsafe example:
+      conn.execute(f"SELECT * FROM employees WHERE id = '{emp_id}'")
+
+      Safe example:
+      conn.execute("SELECT * FROM employees WHERE id = ?", (emp_id,))
+
 
 6ans: commit: commit saves changes permanently
       pull request: it request a review of changes into another branch
