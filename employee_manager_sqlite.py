@@ -1,4 +1,5 @@
 import sqlite3
+from employee import Employee
 from employee_manager import validate_required, validate_salary
 
 conn = sqlite3.connect("employees.db")
@@ -59,12 +60,12 @@ def add_employee():
             break
         except ValueError as e:
             print(e)
-
+    employee = Employee(emp_id, name, department, salary)
     try:
         conn.execute("""
         INSERT INTO employees (id, name, department, salary)
         VALUES (?, ?, ?, ?)
-        """, (emp_id, name, department, salary))
+        """, employee.to_tuple())
 
         conn.commit()
         print("Employee added successfully!")
@@ -80,10 +81,8 @@ def view_employees():
         print("No employees found.")
     else:
         for employee in records:
-            print("ID:", employee[0])
-            print("Name:", employee[1])
-            print("Department:", employee[2])
-            print("Salary:", employee[3])
+            emp = Employee(employee[0],employee[1],employee[2],employee[3])
+            emp.display()
             print("--------------------")
 
 
@@ -98,10 +97,8 @@ def search_employee():
 
     if employee:
         print("Employee found!")
-        print("ID:", employee[0])
-        print("Name:", employee[1])
-        print("Department:", employee[2])
-        print("Salary:", employee[3])
+        emp = Employee(employee[0],employee[1],employee[2],employee[3])
+        emp.display()
     else:
         print("Employee not found.")
 
