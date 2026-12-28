@@ -14,13 +14,15 @@ VALUES(?,?,?,?)""",
 (101, 'nani', 'it', 20000))
 
 conn.execute("""
-INSERT OR IGNORE INTO employees(id,name ,department,salary)
-VALUES(102, 'ravi', 'hr', 30000)
-""")
+INSERT OR IGNORE INTO employees
+VALUES(?,?,?,?)
+""",(102, 'ravi', 'hr', 30000))
+
+
 conn.execute("""
-INSERT OR IGNORE INTO employees(id,name, department,salary)
-VALUES(103, 'mani', 'cam', 40000)
-""")
+INSERT OR IGNORE INTO employees
+VALUES(?,?,?,?)
+""",(103, 'mani', 'cam', 40000))
 
 print("employee record inserted successfully!")
 

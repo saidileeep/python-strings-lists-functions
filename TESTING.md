@@ -163,3 +163,42 @@ All 8 existing unit tests passed successfully.
 
 All seven manual tests and eight unit tests passed successfully.
 Employee records are stored and retained using SQLite.
+
+## Day 7 Corrections - Unit Test Results
+
+Command: `python -m unittest -v`
+
+```text
+test_id_exists_false (test_employee_manager.TestEmployeeValidation) ... ok
+test_id_exists_true (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_required_empty (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_required_valid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_invalid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_negative (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_valid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_zero (test_employee_manager.TestEmployeeValidation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+```
+
+Result: All 8 unit tests passed successfully.
+
+## Update Employee
+
+| Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Update existing employee ID 999 | New department and salary shown in View all | Department changed to HR and salary to 50000.0 | Passed |
+| Update missing ID 888 | Employee not found. | Employee not found. | Passed |
+| Enter invalid salary abc | Error and ask again | Salary must be a number | Passed |
+| Enter negative salary -2500 | Error and ask again | Salary cannot be negative | Passed |
+| Enter empty department | Error and ask again | This field cannot be empty | Passed |
+| Restart after update | Updated values still shown | Department: finance, Salary: 60000.0 | Passed |
+
+### Conclusion
+
+All Update Employee test scenarios were completed successfully.
+Invalid inputs were rejected, and updated employee details
+were retained after restarting the application.
