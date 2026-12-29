@@ -309,3 +309,19 @@ All 17 unit tests and 7 manual tests passed successfully.
 The EmployeeRepository class separates database operations from the application menu.
 
 An in-memory SQLite database is used for unit testing to avoid modifying the actual employee database.
+
+## Employee API Testing
+
+The FastAPI application was tested successfully using a web browser.
+
+| URL | Expected Result | Actual Result |
+|---|---|---|
+| http://127.0.0.1:8000/hello | Returns the message "Employee API is running". | Passed |
+| http://127.0.0.1:8000/employees | Returns all employee records in JSON format. | Passed |
+| http://127.0.0.1:8000/docs | Displays FastAPI interactive documentation with both GET endpoints. | Passed |
+
+### Conclusion
+
+Both GET endpoints are working successfully. Employee records are retrieved from the existing SQLite database using EmployeeRepository.
+
+FastAPI documentation was also verified successfully.
