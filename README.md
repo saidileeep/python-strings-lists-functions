@@ -62,3 +62,7 @@ The unit tests check the employee validation functions and application logic.
 ## SQLite Employee Management System
 
 Run the SQLite version using `python employee_manager_sqlite.py`.
+
+## Employee Repository
+
+The EmployeeRepository class separates SQLite database operations from the application menu, making the code easier to maintain and test.

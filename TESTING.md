@@ -250,3 +250,62 @@ All 11 unit tests passed successfully, including the three new Employee class te
 All 11 unit tests and 4 manual tests passed successfully.
 The Employee class was integrated into the SQLite application
 without changing the existing functionality.
+
+## Day 10 - Employee Repository Testing
+
+Date: 29 December 2026
+
+### Unit Testing
+
+Command executed:
+
+```bash
+python -m unittest -v
+```
+
+Actual terminal output:
+
+```text
+test_attributes (test_employee.TestEmployee) ... ok
+test_independent_objects (test_employee.TestEmployee) ... ok
+test_to_tuple (test_employee.TestEmployee) ... ok
+test_id_exists_false (test_employee_manager.TestEmployeeValidation) ... ok
+test_id_exists_true (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_required_empty (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_required_valid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_invalid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_negative (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_valid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_zero (test_employee_manager.TestEmployeeValidation) ... ok
+test_add_and_find (test_employee_repository.TestEmployeeRepository) ... ok
+test_duplicate_id (test_employee_repository.TestEmployeeRepository) ... ok
+test_get_all (test_employee_repository.TestEmployeeRepository) ... ok
+test_remove_and_count (test_employee_repository.TestEmployeeRepository) ... ok
+test_remove_nonexistent (test_employee_repository.TestEmployeeRepository) ... ok
+test_update_employee (test_employee_repository.TestEmployeeRepository) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.017s
+
+OK
+```
+
+### Manual Testing
+
+| Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Add employee | Employee added successfully | Employee 501 added with salary 25000 | Passed |
+| View all employees | Display all employees | Four employees displayed | Passed |
+| Search employee | Display matching employee | Employee 501 found | Passed |
+| Update employee | Update department and salary | Department updated to HR and salary to 50000 | Passed |
+| Remove employee | Remove selected employee | Employee 501 removed successfully | Passed |
+| Employee count | Display correct count | Total employees: 3 | Passed |
+| Data persistence | Retain records after restart | Three remaining employees displayed after restarting | Passed |
+
+### Conclusion
+
+All 17 unit tests and 7 manual tests passed successfully.
+
+The EmployeeRepository class separates database operations from the application menu.
+
+An in-memory SQLite database is used for unit testing to avoid modifying the actual employee database.

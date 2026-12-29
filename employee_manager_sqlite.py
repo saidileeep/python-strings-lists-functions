@@ -1,21 +1,8 @@
-import sqlite3
+from employee_repository import EmployeeRepository
 from employee import Employee
 from employee_manager import validate_required, validate_salary
 
-conn = sqlite3.connect("employees.db")
-
-
-def create_table():
-    conn.execute("""
-    CREATE TABLE IF NOT EXISTS employees(
-        id TEXT PRIMARY KEY,
-        name TEXT,
-        department TEXT,
-        salary REAL
-    )
-    """)
-    conn.commit()
-
+repo = EmployeeRepository()
 
 def add_employee():
 
@@ -24,14 +11,9 @@ def add_employee():
         try:
             emp_id = validate_required(input("Enter employee ID: "))
 
-            cursor = conn.execute(
-                "SELECT 1 FROM employees WHERE id = ?", (emp_id,)
-            )
-
-            if cursor.fetchone():
+            if repo.find(emp_id) is not None:
                 print("Employee ID already exists!")
                 continue
-
             break
 
         except ValueError as e:
@@ -61,66 +43,43 @@ def add_employee():
         except ValueError as e:
             print(e)
     employee = Employee(emp_id, name, department, salary)
-    try:
-        conn.execute("""
-        INSERT INTO employees (id, name, department, salary)
-        VALUES (?, ?, ?, ?)
-        """, employee.to_tuple())
 
-        conn.commit()
+    if repo.add(employee):
         print("Employee added successfully!")
-
-    except sqlite3.IntegrityError:
+    else:
         print("Employee ID already exists!")
 
 def view_employees():
-    cursor = conn.execute("SELECT * FROM employees")
-    records = cursor.fetchall()
-
+    records = repo.get_all()
     if not records:
         print("No employees found.")
     else:
         for employee in records:
-            emp = Employee(employee[0],employee[1],employee[2],employee[3])
-            emp.display()
+
+            employee.display()
             print("--------------------")
 
 
 def search_employee():
     emp_id = input("Enter employee ID: ").strip()
 
-    cursor = conn.execute(
-        "SELECT * FROM employees WHERE id = ?", (emp_id,)
-    )
-
-    employee = cursor.fetchone()
-
+    employee = repo.find(emp_id)
     if employee:
         print("Employee found!")
-        emp = Employee(employee[0],employee[1],employee[2],employee[3])
-        emp.display()
+        employee.display()
     else:
         print("Employee not found.")
 
 def update_employee():
     emp_id = input("Enter employee ID: ").strip()
 
-    cursor = conn.execute(
-        "SELECT * FROM employees WHERE id = ?", (emp_id,)
-    )
-
-    employee = cursor.fetchone()
-
+    employee = repo.find(emp_id)
     if not employee:
         print("Employee not found.")
         return
 
     print("\nCurrent Employee Details:")
-    print("ID:", employee[0])
-    print("Name:", employee[1])
-    print("Department:", employee[2])
-    print("Salary:", employee[3])
-
+    employee.display()
     while True:
         try:
             department = validate_required(
@@ -139,37 +98,23 @@ def update_employee():
         except ValueError as e:
             print(e)
 
-    conn.execute("""
-    UPDATE employees SET department = ?, salary = ?
-    WHERE id = ?
-    """, (department, salary, emp_id))
-
-    conn.commit()
-
-    print("Employee updated successfully!")
-
+    if repo.update(emp_id, department, salary):
+        print("Employee updated successfully!")
+    else:
+        print("Employee not found.")
 def remove_employee():
     emp_id = input("Enter employee ID:").strip()
-    cursor= conn.execute(
-        "DELETE FROM employees WHERE id =?",(emp_id,)
-    )
 
-    conn.commit()
-
-    if cursor.rowcount == 0:
-        print("Employee not found.")
-    else:
+    if repo.remove(emp_id):
         print("Employee removed successfully!")
+    else:
+        print("Employee not found.")
 
 def total_employees():
-    cursor = conn.execute("SELECT COUNT(*) FROM employees")
-    count = cursor.fetchone()[0]
-
+    count = repo.count()
     print("Total employees:", count)
 
-
 if __name__ == "__main__":
-    create_table()
     while True:
         print("\n===== Employee Management System =====")
         print("1. Add employee")
@@ -200,4 +145,4 @@ if __name__ == "__main__":
         else:
             print("Invalid option.")
 
-    conn.close()
+    repo.close()
