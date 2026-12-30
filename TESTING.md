@@ -325,3 +325,57 @@ The FastAPI application was tested successfully using a web browser.
 Both GET endpoints are working successfully. Employee records are retrieved from the existing SQLite database using EmployeeRepository.
 
 FastAPI documentation was also verified successfully.
+
+## Day 12 API Testing
+
+Date: 30 December 2026
+
+Testing tool: FastAPI Swagger UI (/docs)
+| Test | Expected Status | Actual Status | Response | Result |
+|---|---|---|---|---|
+| POST new employee 207 | 201 | 201 | Employee added successfully | Pass |
+| POST duplicate ID 207 | 409 | 409 | Employee ID already exists | Pass |
+| POST negative salary -100 | 400 | 400 | Salary cannot be negative | Pass |
+| POST empty name | 400 | 400 | This field cannot be empty | Pass |
+| POST salary abc | 422 | 422 | Input should be a valid number | Pass |
+| GET employee 207 | 200 | 200 | Correct employee details | Pass |
+| GET nonexistent ID 888 | 404 | 404 | Employee not found | Pass |
+| PUT employee 207 | 200 | 200 | Employee updated successfully | Pass |
+| GET updated employee 207 | 200 | 200 | Updated employee details verified by trainer | Pass |
+| DELETE employee 207 | 200 | 200 | Successful deletion confirmed in terminal | Pass |
+| GET deleted employee 207 | 404 | 404 | Employee not found | Pass |
+| DELETE nonexistent ID 888 | 404 | 404 | Employee not found | Pass |
+
+Note: ID 888 was used instead of 999 because employee 999 already exists in my database.
+### Day 12 Unit Testing
+
+Command: `python -m unittest -v`
+
+Actual output:
+
+```text
+test_attributes (test_employee.TestEmployee) ... ok
+test_independent_objects (test_employee.TestEmployee) ... ok
+test_to_tuple (test_employee.TestEmployee) ... ok
+test_id_exists_false (test_employee_manager.TestEmployeeValidation) ... ok
+test_id_exists_true (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_required_empty (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_required_valid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_invalid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_negative (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_valid (test_employee_manager.TestEmployeeValidation) ... ok
+test_validate_salary_zero (test_employee_manager.TestEmployeeValidation) ... ok
+test_add_and_find (test_employee_repository.TestEmployeeRepository) ... ok
+test_duplicate_id (test_employee_repository.TestEmployeeRepository) ... ok
+test_get_all (test_employee_repository.TestEmployeeRepository) ... ok
+test_remove_and_count (test_employee_repository.TestEmployeeRepository) ... ok
+test_remove_nonexistent (test_employee_repository.TestEmployeeRepository) ... ok
+test_update_employee (test_employee_repository.TestEmployeeRepository) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.004s
+
+OK
+```
+
+Result: All 17 unit tests passed successfully.
