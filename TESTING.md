@@ -336,10 +336,12 @@ Testing tool: FastAPI Swagger UI (/docs)
 | POST new employee 207 | 201 | 201 | Employee added successfully | Pass |
 | POST duplicate ID 207 | 409 | 409 | Employee ID already exists | Pass |
 | POST negative salary -100 | 400 | 400 | Salary cannot be negative | Pass |
+| POST empty name | 400 | 400 | This field cannot be empty | Pass |
+| POST salary abc | 422 | 422 | Input should be a valid number | Pass |
 | GET employee 207 | 200 | 200 | Correct employee details | Pass |
 | GET nonexistent ID 888 | 404 | 404 | Employee not found | Pass |
 | PUT employee 207 | 200 | 200 | Employee updated successfully | Pass |
-| GET updated employee 208 | 200 | 200 | Department IT and salary 45000 verified | Pass |
+| GET updated employee 207 | 200 | 200 | Updated employee details verified by trainer | Pass |
 | DELETE employee 207 | 200 | 200 | Successful deletion confirmed in terminal | Pass |
 | GET deleted employee 207 | 404 | 404 | Employee not found | Pass |
 | DELETE nonexistent ID 888 | 404 | 404 | Employee not found | Pass |
